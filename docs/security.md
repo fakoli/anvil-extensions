@@ -21,10 +21,41 @@ The bundle's development harness pins unmodified upstream Pi 1.0.4. A root npm
 override resolves workspace development/peer references to that single tested
 runtime while preserving vendored package manifests. This replaces Pi 0.85.1's
 published shrinkwrap, which held vulnerable brace-expansion/undici versions that
-ordinary npm overrides could not update. The lock also records patched
-source-map-js 1.2.2 and smol-toml 1.9.0. The installed host Pi pin is separate;
-publication does not change it. Clean installs must pass the full offline test
-matrix and dependency audit before a release.
+ordinary npm overrides could not update. The lock also records source-map-js at
+or above its patched 1.2.2 (currently 1.3.0) and smol-toml 1.9.0. The installed
+host Pi pin is separate; publication does not change it. Clean installs must
+pass the full offline test matrix and dependency audit before a release.
+
+Pi 1.0.4 pins exact versions of two libraries that later received advisories:
+cross-spawn 7.0.6
+([GHSA-ghv9-86vm-4v8m](https://github.com/advisories/GHSA-ghv9-86vm-4v8m),
+critical, with two related high advisories, all about spawning on Windows) and
+undici 8.10.2 (four high advisories fixed in 8.12.2, including
+[GHSA-2m5v-pch6-74hx](https://github.com/advisories/GHSA-2m5v-pch6-74hx)).
+Pi 1.0.4 publishes no shrinkwrap, so ordinary root overrides apply. Inside the
+harness Pi's dependency tree, cross-spawn resolves to 7.1.2 and undici to
+8.12.4, the same versions upstream Pi 1.10.0 pins. The Pi package is still the
+unmodified 1.0.4 tarball; only those two transitive libraries differ from the
+versions its manifest names.
+
+`pi-mcp-adapter` 2.33.0 names preview builds of the MCP TypeScript client and
+core packages by URL. Those builds report version 2.0.0, which
+[GHSA-6qxp-vccf-f47h](https://github.com/advisories/GHSA-6qxp-vccf-f47h) (high)
+and a related moderate advisory cover. A root override resolves both packages
+to the released 2.3.1 on the npm registry, the versions the adapter adopts
+from 5.2.0. The adapter stays at its recorded 2.33.0 tarball, and the lock no
+longer names a preview host. The released packages declare Apache-2.0 where
+the preview builds declared MIT; they are transitive libraries and keep their
+own notices.
+
+The same change refreshed the lock within existing ranges for zod 4.6.7, ws
+8.23.2, vite 8.4.2, body-parser 2.4.0 and the MCP server SDK 1.32.2, each of
+which had a high advisory. On 2026-12-14 (UTC) `npm audit --audit-level=high`
+passed against this lock with seven moderate findings left: minimatch 10.2.6,
+which Pi 1.0.4 pins and whose patched line starts at 11.0.8 (the audit counts
+Pi and the Context7 plugin with it); vitest 4.1.11 with its mocker and coverage
+packages, held by an exact development pin in the vendored `pi-tool-repair`
+manifest; and `@hono/node-server` 2.1.1 under the MCP server SDK.
 
 The two image packages pin unmodified Sharp 0.35.5. Its upstream librsvg fix
 addresses [GHSA-wq5f-xc86-pv6w](https://github.com/advisories/GHSA-wq5f-xc86-pv6w),
