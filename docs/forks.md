@@ -44,7 +44,7 @@ Verbatim vendoring is deliberate: updates to these packages are explicit diffs w
 
 ## Adapted port: pi-nano-banana
 
-Ported from a private plugin (v1.4.0, same author, MIT) into a native pi extension — a TypeScript rewrite, not a wrapper around the Python original. What the adaptation changed and why:
+Ported from the `nano-banana-pro` plugin in the public `fakoli/fakoli-plugins` repository (v1.4.0, same author, MIT) into a native pi extension — a TypeScript rewrite, not a wrapper around the Python original. What the adaptation changed and why:
 
 - **Tools instead of a shell skill.** The plugin exposed a CLI invoked through instructions; the extension registers four typed tools with streaming progress and signal-based cancellation. The model gets a schema, not a README to interpret.
 - **Native image rendering.** Results render in the TUI by path; an opt-in `attach` feeds the image back into context for multimodal critique (default off, to keep context lean).
@@ -79,7 +79,7 @@ port, exact dependency binding, retained license and local integration.
 
 ## Adapted ports: pi-anvil-pulse, pi-handoff, pi-session-retro
 
-Native TypeScript ports of three plugins from the private
+Native TypeScript ports of three plugins from the public
 `fakoli/fakoli-plugins` repository (same author, MIT) — the same
 category as the pi-nano-banana port: a native rewrite around the
 original's logic, not a wrapper. Each ships an `UPSTREAM.md` ledger with
