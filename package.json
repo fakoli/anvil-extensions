@@ -50,14 +50,10 @@
     "repo-graph-agent": "git+https://github.com/fakoli/repo-graph.git#v0.6.0"
   },
   "devDependencies": {
-    "@earendil-works/pi-coding-agent": "1.0.4"
+    "@earendil-works/pi-coding-agent": "1.10.0"
   },
   "overrides": {
-    "@earendil-works/pi-coding-agent": {
-      ".": "$@earendil-works/pi-coding-agent",
-      "cross-spawn": "7.1.2",
-      "undici": "8.12.4"
-    },
+    "@earendil-works/pi-coding-agent": "$@earendil-works/pi-coding-agent",
     "pi-mcp-adapter": {
       "@modelcontextprotocol/client": "2.3.1",
       "@modelcontextprotocol/core": "2.3.1"

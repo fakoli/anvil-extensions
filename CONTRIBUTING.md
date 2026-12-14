@@ -20,6 +20,41 @@ Thanks for your interest. This bundle is maintained as a single auditable unit, 
 9. **Documentation ships with the change.** Every new extension requires a package README and updates to the root inventory, package catalog, and provenance records in the same PR. Changes to existing tools, configuration, permissions, loading behavior, or dependencies update the affected documentation too. Follow the documentation matrix and completion gate in [AGENTS.md](AGENTS.md), and complete the PR checklist. Documentation cannot be deferred as follow-up work for an otherwise complete extension.
 10. **Finish with a published release.** Each coherent delivered change, including documentation changes, requires a new immutable tag, published release notes, a downloadable source bundle, and its verified checksum. A merged PR or tag alone is not delivery. Explicit draft/local-only/no-publication requests are the exception. See the release completion gate in `AGENTS.md`.
 
+## Moving the harness Pi pin
+
+The root `devDependencies` entry for `@earendil-works/pi-coding-agent` is the
+one Pi version every workspace suite runs against. It is an exact version. The
+root override makes every workspace and peer reference resolve to it, so no
+vendored manifest changes. Move it in one PR:
+
+1. Check that the target is an unmodified upstream release and that it clears
+   what prompted the move:
+   `npm view @earendil-works/pi-coding-agent@<version> dependencies`.
+2. Set the exact version in the root `package.json`. Leave the override line as
+   it is.
+3. Regenerate the lock without installing, then apply non-breaking fixes:
+
+   ```bash
+   npm install --package-lock-only --ignore-scripts
+   npm audit fix --package-lock-only --ignore-scripts
+   ```
+
+4. Read the lock diff. Every change should trace to the new Pi or to a named
+   advisory. Call out any new install-script package or non-registry source in
+   the PR.
+5. Run what CI runs: `npm ci`, `npm audit --audit-level=high`, and
+   `npm test --workspace <name>` for every line of `scripts/test-matrix.txt`.
+6. Update each place that names the harness version. Find them with
+   `git grep -n "<old version>" -- . ':!package-lock.json' ':!docs/releases'`.
+   Dated evidence in `docs/pi-capability-upgrade-verification.md` and
+   `docs/releases/` stays as written; add new evidence beside it.
+7. Say in the PR that the root manifest changed and that an installed host Pi
+   is not affected. A host moves to a new Pi through its own pin, never through
+   this one.
+
+If a suite fails on the new Pi, stop. A fix inside a vendored package is a
+separate reviewed change with its own `UPSTREAM.md` entry.
+
 ## Tag scheme
 
 Releases are tags named `anvil-vMAJOR.MINOR.PATCH`, cut on `main` **only after CI is green** on the exact commit being tagged. Tags are immutable (repository rulesets protect them). Use the release script — it enforces the order:

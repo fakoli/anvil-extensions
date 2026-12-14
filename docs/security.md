@@ -17,26 +17,27 @@ Nothing moves unless a maintainer moves it:
 - Vendored packages pin their upstream import by **registry integrity hash** (see each package's `UPSTREAM.md`), so even the import step is content-addressed, not version-addressed.
 - **Install scripts are gated.** Package lifecycle scripts (the classic npm supply-chain vector) run only for packages explicitly approved by the installer's allowlist. An unapproved script blocks the install rather than executing.
 
-The bundle's development harness pins unmodified upstream Pi 1.0.4. A root npm
+The bundle's development harness pins unmodified upstream Pi 1.10.0. A root npm
 override resolves workspace development/peer references to that single tested
-runtime while preserving vendored package manifests. This replaces Pi 0.85.1's
-published shrinkwrap, which held vulnerable brace-expansion/undici versions that
-ordinary npm overrides could not update. The lock also records source-map-js at
-or above its patched 1.2.2 (currently 1.3.0) and smol-toml 1.9.0. The installed
-host Pi pin is separate; publication does not change it. Clean installs must
-pass the full offline test matrix and dependency audit before a release.
+runtime while preserving vendored package manifests. No override changes Pi's
+own dependencies. The lock also records source-map-js at or above its patched
+1.2.2 (currently 1.3.0) and smol-toml 1.9.0. The installed host Pi pin is
+separate; publication does not change it. Clean installs must pass the full
+offline test matrix and dependency audit before a release.
 
-Pi 1.0.4 pins exact versions of two libraries that later received advisories:
-cross-spawn 7.0.6
+The harness pin has moved twice for the dependency audit. Pi 0.85.1 published
+a shrinkwrap that held vulnerable brace-expansion/undici versions ordinary npm
+overrides could not update, so the harness moved to Pi 1.0.4. Pi 1.0.4 in turn
+pins exact versions of libraries that later received advisories: cross-spawn
+7.0.6
 ([GHSA-ghv9-86vm-4v8m](https://github.com/advisories/GHSA-ghv9-86vm-4v8m),
-critical, with two related high advisories, all about spawning on Windows) and
+critical, with two related high advisories, all about spawning on Windows),
 undici 8.10.2 (four high advisories fixed in 8.12.2, including
-[GHSA-2m5v-pch6-74hx](https://github.com/advisories/GHSA-2m5v-pch6-74hx)).
-Pi 1.0.4 publishes no shrinkwrap, so ordinary root overrides apply. Inside the
-harness Pi's dependency tree, cross-spawn resolves to 7.1.2 and undici to
-8.12.4, the same versions upstream Pi 1.10.0 pins. The Pi package is still the
-unmodified 1.0.4 tarball; only those two transitive libraries differ from the
-versions its manifest names.
+[GHSA-2m5v-pch6-74hx](https://github.com/advisories/GHSA-2m5v-pch6-74hx)) and
+minimatch 10.2.6. Pi 1.10.0 pins cross-spawn 7.1.2, undici 8.12.4 and minimatch
+11.0.9, and publishes no shrinkwrap.
+[CONTRIBUTING.md](../CONTRIBUTING.md#moving-the-harness-pi-pin) lists the steps
+for moving the pin.
 
 `pi-mcp-adapter` 2.33.0 names preview builds of the MCP TypeScript client and
 core packages by URL. Those builds report version 2.0.0, which
@@ -51,13 +52,12 @@ own notices.
 The same change refreshed the lock within existing ranges for zod 4.6.7, ws
 8.23.2, vite 8.4.2, body-parser 2.4.0 and the MCP server SDK 1.32.2, each of
 which had a high advisory. On 2026-12-14 (UTC) `npm audit --audit-level=high`
-passed against this lock. The moderate findings left trace to three packages:
-minimatch 10.2.6, which Pi 1.0.4 pins and whose patched line starts at 11.0.8;
-vitest 4.1.11 with its mocker and coverage packages, held by an exact
-development pin in the vendored `pi-tool-repair` manifest; and
-`@hono/node-server` 2.1.1 under the MCP server SDK. npm reports them as six or
-seven findings, depending on its version, because it also counts packages that
-depend on them.
+passed against this lock. The findings left trace to three packages: vitest
+4.1.11 with its mocker and coverage packages (moderate), held by an exact
+development pin in the vendored `pi-tool-repair` manifest; `@hono/node-server`
+2.1.1 (moderate) under the MCP server SDK; and minimatch 11.0.9 (low), which
+Pi 1.10.0 pins. npm also counts packages that depend on them, so its total is
+higher and can differ between npm versions.
 
 The two image packages pin unmodified Sharp 0.35.5. Its upstream librsvg fix
 addresses [GHSA-wq5f-xc86-pv6w](https://github.com/advisories/GHSA-wq5f-xc86-pv6w),
