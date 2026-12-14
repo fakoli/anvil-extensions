@@ -8,7 +8,7 @@ An opinionated, battle-tested bundle of [pi coding agent](https://github.com/bad
 pi install git:github.com/fakoli/anvil-extensions@anvil-v0.17.0
 ```
 
-- **20 packages · 17 registered extension entrypoints · 1 pin · atomic updates** — every host runs the same reviewed tree; `pi-observations` and `pi-browser` remain inert until a fresh session explicitly uses their opt-in flags
+- **21 packages · 18 registered extension entrypoints · 1 pin · atomic updates** — every host runs the same reviewed tree; `pi-observations` and `pi-browser` remain inert until a fresh session explicitly uses their opt-in flags
 - **Content-hashed lockfile** — registry dependencies carry SHA-512 integrity; Git dependencies pin exact commits
 - **Install-script allowlist** — package postinstall scripts run only when approved
 - **Isolated compatibility tests** — the development harness pins upstream Pi 1.10.0; publication never changes an installed host's Pi runtime
