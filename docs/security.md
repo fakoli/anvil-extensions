@@ -51,11 +51,13 @@ own notices.
 The same change refreshed the lock within existing ranges for zod 4.6.7, ws
 8.23.2, vite 8.4.2, body-parser 2.4.0 and the MCP server SDK 1.32.2, each of
 which had a high advisory. On 2026-12-14 (UTC) `npm audit --audit-level=high`
-passed against this lock with seven moderate findings left: minimatch 10.2.6,
-which Pi 1.0.4 pins and whose patched line starts at 11.0.8 (the audit counts
-Pi and the Context7 plugin with it); vitest 4.1.11 with its mocker and coverage
-packages, held by an exact development pin in the vendored `pi-tool-repair`
-manifest; and `@hono/node-server` 2.1.1 under the MCP server SDK.
+passed against this lock. The moderate findings left trace to three packages:
+minimatch 10.2.6, which Pi 1.0.4 pins and whose patched line starts at 11.0.8;
+vitest 4.1.11 with its mocker and coverage packages, held by an exact
+development pin in the vendored `pi-tool-repair` manifest; and
+`@hono/node-server` 2.1.1 under the MCP server SDK. npm reports them as six or
+seven findings, depending on its version, because it also counts packages that
+depend on them.
 
 The two image packages pin unmodified Sharp 0.35.5. Its upstream librsvg fix
 addresses [GHSA-wq5f-xc86-pv6w](https://github.com/advisories/GHSA-wq5f-xc86-pv6w),
