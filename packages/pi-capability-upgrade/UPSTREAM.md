@@ -28,7 +28,16 @@ Source: `fakoli/fakoli-plugins` commit
 - `pi-mcp-adapter@2.33.0`, MIT,
   `sha512-W1wFtd8NOz9+yAZZEoyEDfz4YMUxHSitPejZo4Yvol1YXQGeYiCfoFqd2k6GulP6k+w/p+L3NU2IcA/nlTkFEQ==`.
   It is instantiated with an isolated empty configuration; unreviewed files
-  and host discovery are never consulted.
+  and host discovery are never consulted. Its manifest names preview builds of
+  the MCP client and core packages by URL. A root override resolves them to
+  the released registry packages instead; the adapter tarball is unchanged:
+  - `@modelcontextprotocol/client@2.3.1`, Apache-2.0,
+    `sha512-mIGZXpHsjnZ6lD+gD/WCMpR5k8yVQQ8nNFH1N0Srf7AvnwTUMYD6pvTY8ng2+He5FfV7YMZLmrjL7cLa/cc3dQ==`.
+  - `@modelcontextprotocol/core@2.3.1`, Apache-2.0,
+    `sha512-laVmIhPGpWi7rG9q+0UigblRN0Hws/Yjlb6qLFtVqryXVLkc4h+yN8z731POD2LnAGQlFe7/tXhUm7Bi0YB91g==`.
+
+  These transitive libraries keep their own license notices. See
+  [Dependency integrity](../../docs/security.md#dependency-integrity).
 - `@playwright/cli@0.1.19`, Apache-2.0,
   `sha512-eGXIsYa5D+dC6wHGf+9uEislhPGip1djK+yiNAD7BVsXN3WzzR1J4ClFAhYhyu7wSEFqhcPrqXAYeBJF1dKJ7A==`.
   It is an external private browser tool with its own exact lockfile, not a

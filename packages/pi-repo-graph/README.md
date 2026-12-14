@@ -89,9 +89,10 @@ npm test --workspace pi-repo-graph
 The suite checks the canonical pin and resource registration, real isolated Pi
 skill discovery, canonical and compatibility script execution from a caller
 directory with spaces, artifact creation, cache reuse, keyword search and
-source-contained output refusal. It uses the bundle's pinned Pi 1.0.4 development
+source-contained output refusal. It uses the bundle's pinned Pi 1.10.0 development
 runtime and makes no model calls. Released Git dependency checks passed with
-that runtime and the installed Pi 0.85.1 in isolated settings. Product scanner/search/reranker and browser UX
+Pi 1.0.4 and the installed Pi 0.85.1 in isolated settings, and the suite passes
+on the Pi 1.10.0 harness. Product scanner/search/reranker and browser UX
 tests run in the canonical repository rather than in copied suites here.
 [Product evaluations](https://github.com/fakoli/repo-graph/blob/v0.6.0/evaluations/README.md)
 retain their measured results and limits; this consolidation makes no new

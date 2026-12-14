@@ -191,3 +191,27 @@ This integration changes packaging; it does not qualify polyglot function
 calls, new search relevance, million-file scaling or model instruction-following.
 See [release notes](releases/anvil-v0.17.0.md) for the skill-filter migration
 and rollback.
+
+## Pi 1.10.0 harness and dependency audit (2026-12-14)
+
+The development harness moved from Pi 1.0.4 to unmodified upstream Pi 1.10.0.
+A root override resolves the MCP adapter's client and core packages to the
+released 2.3.1; the adapter stays at 2.33.0. The
+[security notes](security.md#dependency-integrity) name the advisories behind
+both changes. No package code or vendored manifest changed.
+
+A fresh locked install with npm 11.21.3 added 436 packages. The dependency
+audit passed its high-severity gate; the findings left are moderate or low and
+are listed in the security notes. All 15 matrix suites passed on Linux x64.
+Hermes passed 864 checks across 47 files on Node 22 after its SQLite binding
+was built from source. The other 14 suites ran on Node 24: Repo Graph native
+integration passed against Pi 1.10.0, and `pi-capability-upgrade` passed all 14
+checks, including the real adapter approval boundary. Its process-cleanup check
+needed orphaned processes reaped promptly, which the test sandbox's init does
+not do by default. A static check found
+every value the adapter imports from the MCP client and core packages (21
+imports across four entry points) in 2.3.1; its 42 type-only imports were not
+checked.
+
+No live MCP server, provider call, installed host Pi, macOS or Windows run is
+claimed. The clean-room full matrix and exact-commit CI remain delivery gates.
